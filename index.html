@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz - Your Special Gift</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div id="welcomeScreen" class="screen active">
+            <div class="welcome-content">
+                <h1>💝 Special Quiz 💝</h1>
+                <p>Answer 10 questions correctly to unlock your gift!</p>
+                <button class="btn-primary" onclick="startQuiz()">Start Quiz</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quizScreen" class="screen">
+            <div class="quiz-container">
+                <div class="progress">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                <p class="question-number">Question <span id="questionNum">1</span> of 10</p>
+                
+                <div class="question-box">
+                    <h2 id="questionText"></h2>
+                </div>
+
+                <div class="answers-container" id="answersContainer"></div>
+
+                <button class="btn-next" id="nextBtn" onclick="nextQuestion()" disabled>
+                    Next Question
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="resultScreen" class="screen">
+            <div class="result-content">
+                <h1>🎉 Congratulations! 🎉</h1>
+                <p>You answered all questions correctly!</p>
+                <p class="subtitle">Here's your gift:</p>
+                
+                <div class="video-container" id="videoContainer">
+                    <video id="giftVideo" width="100%" muted autoplay>
+                        <source src="black_bg.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <button class="btn-primary" onclick="location.reload()">Take Quiz Again</button>
+            </div>
+        </div>
+
+        <!-- Wrong Answer Screen -->
+        <div id="wrongScreen" class="screen">
+            <div class="wrong-content">
+                <h1>❌ Oops!</h1>
+                <p id="wrongMessage">That's not correct. Try again!</p>
+                <button class="btn-primary" onclick="retryQuestion()">Try Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
